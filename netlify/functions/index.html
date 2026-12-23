@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo [2]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --surface: #f7f7f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Home View */
+    #homeView {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 12vh;
+    }
+
+    .brand {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+
+    .brand span {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .search-form {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--fg);
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+      background: var(--bg);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .search-form:focus-within {
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.08);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 1rem;
+      background: transparent;
+      color: var(--fg);
+    }
+
+    .search-btn {
+      border: none;
+      background: var(--fg);
+      color: var(--bg);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Results View */
+    #searchView {
+      display: none;
+      padding: 20px 0 60px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar .brand {
+      font-size: 1.35rem;
+      margin-bottom: 0;
+    }
+
+    .top-bar .search-form {
+      flex: 1;
+      min-width: 240px;
+      max-width: none;
+      padding: 4px 4px 4px 16px;
+    }
+
+    .top-bar .search-btn {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* Tabs */
+    #searchTabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .tab-btn.active {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* Status & Results */
+    #status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .result-card {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-url {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+
+    .result-title {
+      display: inline-block;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--fg);
+      text-decoration: none;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .result-title:hover {
+      text-decoration: underline;
+    }
+
+    .result-snippet {
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: #333333;
+    }
+
+    .result-date {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .error-box {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--fg);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Home View -->
+    <main id="homeView">
+      <div class="brand" onclick="goHome()">Bingo <span>[2]</span></div>
+      <form class="search-form" onsubmit="handleSearch(event, 'homeInput')">
+        <input
+          id="homeInput"
+          class="search-input"
+          type="text"
+          placeholder="Search the web, reviews, news, videos, or shorts..."
+          autocomplete="off"
+          required
+        />
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+    </main>
+
+    <!-- Search Results View -->
+    <section id="searchView">
+      <header class="top-bar">
+        <div class="brand" onclick="goHome()">Bingo <span>[2]</span></div>
+        <form class="search-form" onsubmit="handleSearch(event, 'topInput')">
+          <input
+            id="topInput"
+            class="search-input"
+            type="text"
+            placeholder="Search the web, reviews, news, videos, or shorts..."
+            autocomplete="off"
+            required
+          />
+          <button class="search-btn" type="submit">Search</button>
+        </form>
+      </header>
+
+      <nav id="searchTabs" aria-label="Search filters">
+        <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">All</button>
+        <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews')">Reviews</button>
+        <button class="tab-btn" data-tab="news" onclick="switchTab('news')">News</button>
+        <button class="tab-btn" data-tab="videos" onclick="switchTab('videos')">Videos</button>
+        <button class="tab-btn" data-tab="shorts" onclick="switchTab('shorts')">Shorts</button>
+      </nav>
+
+      <div id="status"></div>
+      <div id="results"></div>
+    </section>
+  </div>
+
+  <script>
+    let currentQuery = '';
+    let currentTab = 'all';
+
+    function goHome() {
+      document.getElementById('searchView').style.display = 'none';
+      document.getElementById('homeView').style.display = 'flex';
+      document.getElementById('homeInput').focus();
+    }
+
+    function handleSearch(event, inputId) {
+      event.preventDefault();
+      const q = document.getElementById(inputId).value.trim();
+      if (!q) return;
+      currentQuery = q;
+      document.getElementById('homeInput').value = q;
+      document.getElementById('topInput').value = q;
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('searchView').style.display = 'block';
+      runIndependentSearch();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      if (currentQuery) runIndependentSearch();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function runIndependentSearch() {
+      const statusEl = document.getElementById('status');
+      const resultsEl = document.getElementById('results');
+
+      statusEl.textContent = `Searching ${currentTab}...`;
+      resultsEl.innerHTML = '';
+
+      try {
+        const res = await fetch(
+          `/.netlify/functions/search?q=${encodeURIComponent(currentQuery)}&tab=${encodeURIComponent(currentTab)}`
+        );
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Search failed');
+        }
+
+        const items =
+          currentTab === 'news'
+            ? (data.news || [])
+            : (currentTab === 'videos' || currentTab === 'shorts')
+              ? (data.videos || [])
+              : (data.organic || []);
+
+        if (!items.length) {
+          statusEl.textContent = 'No results found.';
+          return;
+        }
+
+        statusEl.textContent = `${items.length} results for "${currentQuery}"`;
+
+        resultsEl.innerHTML = items
+          .map((item) => {
+            const safeUrl = escapeHtml(item.link);
+            const safeTitle = escapeHtml(item.title || item.link);
+            const safeSnippet = escapeHtml(item.snippet || '');
+            const safeDate = item.date ? `<span class="result-date">${escapeHtml(item.date)}</span>` : '';
+
+            return `
+              <article class="result-card">
+                <div class="result-url">${safeUrl}</div>
+                <a class="result-title" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeTitle}</a>
+                <p class="result-snippet">${safeSnippet}</p>
+                ${safeDate}
+              </article>
+            `;
+          })
+          .join('');
+      } catch (err) {
+        statusEl.textContent = '';
+        resultsEl.innerHTML = `<div class="error-box">Could not load results: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
