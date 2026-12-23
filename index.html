@@ -50,7 +50,7 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
-    /* ---- Banners (Install & Update) ---- */
+    /* ---- Banners ---- */
     .top-banner {
       display: none;
       align-items: center;
@@ -134,14 +134,11 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 70px;
+      padding: 20px 16px 96px;
     }
 
     /* ---- Hero ---- */
-    .hero {
-      text-align: center;
-      padding: 22px 0 18px;
-    }
+    .hero { text-align: center; padding: 22px 0 18px; }
     .hero-brand {
       display: inline-flex;
       align-items: center;
@@ -151,16 +148,8 @@
       letter-spacing: -0.03em;
       margin-bottom: 6px;
     }
-    .hero-brand .badge-2 {
-      font-size: 1.55rem;
-      padding: 2px 10px;
-      border-radius: 8px;
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 18px;
-    }
+    .hero-brand .badge-2 { font-size: 1.55rem; padding: 2px 10px; border-radius: 8px; }
+    .hero-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
 
     .search-form {
       display: flex;
@@ -212,7 +201,7 @@
       cursor: pointer;
     }
 
-    /* ---- Search Tabs (when searching) ---- */
+    /* ---- Search Tabs ---- */
     .search-tabs {
       display: flex;
       gap: 8px;
@@ -261,12 +250,7 @@
       cursor: pointer;
     }
 
-    .cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .cat-pill {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -283,76 +267,21 @@
       border-color: var(--accent);
     }
 
-    /* ---- News Cards ---- */
+    /* ---- News & Results ---- */
     .news-list { display: flex; flex-direction: column; gap: 10px; }
-    .news-card {
+    .news-card, .result-card {
       display: block;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-    .news-source {
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .news-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      line-height: 1.35;
-    }
-    .news-more { font-size: 0.78rem; color: var(--muted); }
-
-    /* ---- Popular Sites & Shop Grids ---- */
-    .tile-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .tile-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .tile-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #fff;
-    }
-    .tile-name { font-size: 0.9rem; font-weight: 700; }
-    .tile-desc { font-size: 0.74rem; color: var(--muted); }
-    .tile-cta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-
-    /* ---- Search Results ---- */
-    .results-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
-    .result-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 10px;
     }
-    .result-url { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
-    .result-title {
-      display: block;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #60a5fa;
-      margin-bottom: 5px;
-    }
+    .news-source, .result-url { font-size: 0.73rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .news-title { font-size: 0.94rem; font-weight: 700; margin-bottom: 6px; line-height: 1.35; }
+    .news-more { font-size: 0.78rem; color: var(--muted); }
+    .results-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    .result-title { display: block; font-size: 0.96rem; font-weight: 700; color: #60a5fa; margin-bottom: 5px; }
     body.light .result-title { color: #1d4ed8; }
     .result-snippet {
       font-size: 0.84rem;
@@ -363,66 +292,130 @@
       overflow: hidden;
     }
 
-    /* ---- Video & Shorts ---- */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-    }
-    .video-grid.shorts { grid-template-columns: repeat(2, 1fr); }
-    .video-card {
+    /* ---- Tiles ---- */
+    .tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tile-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      gap: 6px;
     }
-    .thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
+    .tile-logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.95rem; color: #fff;
     }
+    .tile-name { font-size: 0.9rem; font-weight: 700; }
+    .tile-desc, .tile-cta { font-size: 0.74rem; color: var(--muted); }
+
+    /* ---- Videos ---- */
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .video-grid.shorts { grid-template-columns: repeat(2, 1fr); }
+    .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .shorts .thumb-wrap { aspect-ratio: 9 / 16; }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .play-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.25);
-    }
-    .play-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.8);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-left: 3px;
-    }
+    .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); }
+    .play-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.8); color: #fff; display: flex; align-items: center; justify-content: center; padding-left: 3px; }
     .video-info { padding: 10px 12px; }
-    .video-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .video-title { font-size: 0.86rem; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .video-host { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 
-    /* ---- Modals (QR Tool & Settings) ---- */
+    /* ---- Floating Real AI Tutor ---- */
+    .ai-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .ai-drawer {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 78px;
+      z-index: 70;
+      width: min(360px, calc(100vw - 32px));
+      max-height: 70vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ai-drawer.open { display: flex; }
+    .ai-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .ai-msg { padding: 9px 12px; border-radius: 12px; max-width: 90%; white-space: pre-wrap; }
+    .ai-msg.bot { background: var(--surface-2); color: var(--fg); align-self: flex-start; }
+    .ai-msg.user { background: var(--accent); color: var(--accent-fg); align-self: flex-end; font-weight: 600; }
+    .ai-form {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .ai-send {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ---- Modals ---- */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0,0,0,0.72);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -450,78 +443,20 @@
       font-size: 0.88rem;
       outline: none;
     }
-    .modal-btn {
-      width: 100%;
-      background: var(--accent);
-      color: var(--accent-fg);
-      border: none;
-      border-radius: 10px;
-      padding: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal-close-btn {
-      width: 100%;
-      background: var(--pill-bg);
-      color: var(--fg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .qr-box {
-      background: #fff;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 190px;
-    }
+    .modal-btn { width: 100%; background: var(--accent); color: var(--accent-fg); border: none; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
+    .modal-close-btn { width: 100%; background: var(--pill-bg); color: var(--fg); border: 1px solid var(--border); border-radius: 10px; padding: 9px; font-weight: 600; cursor: pointer; }
+    .qr-box { background: #fff; border-radius: 12px; padding: 14px; display: flex; justify-content: center; align-items: center; min-height: 190px; }
     .qr-box img { width: 180px; height: 180px; display: block; }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-    }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
     .setting-row:last-of-type { border-bottom: none; }
-    .setting-pill {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .setting-pill.secondary {
-      background: var(--pill-bg);
-      color: var(--fg);
-      border: 1px solid var(--border);
-    }
-
-    .status-box {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
+    .setting-pill { background: var(--accent); color: var(--accent-fg); border: none; border-radius: 999px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .setting-pill.secondary { background: var(--pill-bg); color: var(--fg); border: 1px solid var(--border); }
+    .status-box { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 20px; text-align: center; color: var(--muted); font-size: 0.86rem; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Auto Update Banner -->
   <div class="top-banner update" id="updateBanner">
     <span>🔄 A new version of Bingo 2 is available!</span>
     <div class="banner-actions">
@@ -530,7 +465,6 @@
     </div>
   </div>
 
-  <!-- Auto Install Banner -->
   <div class="top-banner" id="installBanner">
     <span>📲 Install Bingo 2 app for faster access</span>
     <div class="banner-actions">
@@ -539,7 +473,6 @@
     </div>
   </div>
 
-  <!-- Sticky Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" id="brandBtn">Bingo <span class="badge-2">2</span></div>
@@ -549,7 +482,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero Search -->
     <section class="hero">
       <div class="hero-brand">Bingo <span class="badge-2">2</span></div>
       <p class="hero-sub">Search. Ask. Discover. Simple and private.</p>
@@ -565,7 +497,6 @@
       </div>
     </section>
 
-    <!-- Search Results View (hidden on homepage) -->
     <section id="resultsSection" class="hidden">
       <div class="search-tabs" id="searchTabs">
         <button class="tab active" data-tab="all">All</button>
@@ -578,10 +509,7 @@
       <div id="resultsList"></div>
     </section>
 
-    <!-- Homepage Sections -->
     <div id="homeSections">
-
-      <!-- 01. Today's News -->
       <section class="section">
         <div class="section-head">
           <h2 class="section-title">Today's News — Worldwide</h2>
@@ -596,68 +524,24 @@
           <button class="cat-pill" data-cat="Tech">Tech</button>
           <button class="cat-pill" data-cat="Entertainment">Entertainment</button>
         </div>
-        <div class="news-list" id="newsList">
-          <div class="status-box">Loading latest headlines…</div>
-        </div>
+        <div class="news-list" id="newsList"><div class="status-box">Loading latest headlines…</div></div>
       </section>
 
-      <!-- 02. Popular Sites -->
       <section class="section">
         <h2 class="section-title">Popular Sites</h2>
         <p class="section-sub">Tap to open — quick access</p>
         <div class="tile-grid">
-          <a class="tile-card" href="https://www.youtube.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#dc2626;">▶</div>
-            <div class="tile-name">YouTube</div>
-            <div class="tile-desc">Videos</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://www.instagram.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:linear-gradient(135deg,#ec4899,#f97316);">IG</div>
-            <div class="tile-name">Instagram</div>
-            <div class="tile-desc">Photos</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://www.facebook.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#2563eb;">f</div>
-            <div class="tile-name">Facebook</div>
-            <div class="tile-desc">Friends</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://x.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#000;border:1px solid #333;">𝕏</div>
-            <div class="tile-name">X</div>
-            <div class="tile-desc">Trending</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://www.tiktok.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#111;border:1px solid #333;">♪</div>
-            <div class="tile-name">TikTok</div>
-            <div class="tile-desc">Short videos</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://www.wikipedia.org" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#fff;color:#000;">W</div>
-            <div class="tile-name">Wikipedia</div>
-            <div class="tile-desc">Learn</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://www.whatsapp.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#16a34a;">W</div>
-            <div class="tile-name">WhatsApp</div>
-            <div class="tile-desc">Chat</div>
-            <div class="tile-cta">Open →</div>
-          </a>
-          <a class="tile-card" href="https://mail.google.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#ea4335;">G</div>
-            <div class="tile-name">Gmail</div>
-            <div class="tile-desc">Email</div>
-            <div class="tile-cta">Open →</div>
-          </a>
+          <a class="tile-card" href="https://www.youtube.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#dc2626;">▶</div><div class="tile-name">YouTube</div><div class="tile-desc">Videos</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://www.instagram.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:linear-gradient(135deg,#ec4899,#f97316);">IG</div><div class="tile-name">Instagram</div><div class="tile-desc">Photos</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://www.facebook.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#2563eb;">f</div><div class="tile-name">Facebook</div><div class="tile-desc">Friends</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://x.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#000;border:1px solid #333;">𝕏</div><div class="tile-name">X</div><div class="tile-desc">Trending</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://www.tiktok.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#111;border:1px solid #333;">♪</div><div class="tile-name">TikTok</div><div class="tile-desc">Short videos</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://www.wikipedia.org" target="_blank" rel="noopener"><div class="tile-logo" style="background:#fff;color:#000;">W</div><div class="tile-name">Wikipedia</div><div class="tile-desc">Learn</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://www.whatsapp.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#16a34a;">W</div><div class="tile-name">WhatsApp</div><div class="tile-desc">Chat</div><div class="tile-cta">Open →</div></a>
+          <a class="tile-card" href="https://mail.google.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#ea4335;">G</div><div class="tile-name">Gmail</div><div class="tile-desc">Email</div><div class="tile-cta">Open →</div></a>
         </div>
       </section>
 
-      <!-- 03. Shop & Save -->
       <section class="section">
         <h2 class="section-title">Shop &amp; Save</h2>
         <p class="section-sub">Compare prices across top stores</p>
@@ -666,164 +550,101 @@
           <button class="search-btn" type="submit">Search</button>
         </form>
         <div class="tile-grid">
-          <a class="tile-card" href="https://www.jumia.com.ng" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#f97316;">J</div>
-            <div class="tile-name">Jumia</div>
-            <div class="tile-desc">Nigeria · Phones, Fashion</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://www.temu.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#ea580c;">T</div>
-            <div class="tile-name">Temu</div>
-            <div class="tile-desc">Cheap · Free Shipping</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://www.aliexpress.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#ef4444;">A</div>
-            <div class="tile-name">AliExpress</div>
-            <div class="tile-desc">Direct from China</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://www.amazon.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#d97706;">a</div>
-            <div class="tile-name">Amazon</div>
-            <div class="tile-desc">USA / UK</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://www.konga.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#db2777;">K</div>
-            <div class="tile-name">Konga</div>
-            <div class="tile-desc">Nigeria · Pay on Delivery</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://www.shein.com" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#111;border:1px solid #333;">S</div>
-            <div class="tile-name">SHEIN</div>
-            <div class="tile-desc">Fashion</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://jiji.ng" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#16a34a;">Jiji</div>
-            <div class="tile-name">Jiji</div>
-            <div class="tile-desc">Buy &amp; Sell in Nigeria</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
-          <a class="tile-card" href="https://slot.ng" target="_blank" rel="noopener">
-            <div class="tile-logo" style="background:#dc2626;">S</div>
-            <div class="tile-name">Slot</div>
-            <div class="tile-desc">Phones in Nigeria</div>
-            <div class="tile-cta">Shop →</div>
-          </a>
+          <a class="tile-card" href="https://www.jumia.com.ng" target="_blank" rel="noopener"><div class="tile-logo" style="background:#f97316;">J</div><div class="tile-name">Jumia</div><div class="tile-desc">Nigeria · Phones, Fashion</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://www.temu.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#ea580c;">T</div><div class="tile-name">Temu</div><div class="tile-desc">Cheap · Free Shipping</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://www.aliexpress.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#ef4444;">A</div><div class="tile-name">AliExpress</div><div class="tile-desc">Direct from China</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://www.amazon.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#d97706;">a</div><div class="tile-name">Amazon</div><div class="tile-desc">USA / UK</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://www.konga.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#db2777;">K</div><div class="tile-name">Konga</div><div class="tile-desc">Nigeria · Pay on Delivery</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://www.shein.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#111;border:1px solid #333;">S</div><div class="tile-name">SHEIN</div><div class="tile-desc">Fashion</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://jiji.ng" target="_blank" rel="noopener"><div class="tile-logo" style="background:#16a34a;">Jiji</div><div class="tile-name">Jiji</div><div class="tile-desc">Buy &amp; Sell in Nigeria</div><div class="tile-cta">Shop →</div></a>
+          <a class="tile-card" href="https://slot.ng" target="_blank" rel="noopener"><div class="tile-logo" style="background:#dc2626;">S</div><div class="tile-name">Slot</div><div class="tile-desc">Phones in Nigeria</div><div class="tile-cta">Shop →</div></a>
         </div>
       </section>
-
     </div>
   </main>
 
-  <!-- 04. Tools: QR Generator Modal -->
+  <!-- Floating Real AI Tutor -->
+  <button class="ai-fab" id="aiFab" aria-label="Open AI Tutor">✨ AI Tutor</button>
+  <aside class="ai-drawer" id="aiDrawer">
+    <div class="ai-head">
+      <span>✨ Real AI Tutor</span>
+      <button class="banner-close" id="closeAiDrawer">×</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">Ask me to explain any topic, summarize a search, or quiz you—I'll pull live answers from your search engine.</div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input class="ai-input" id="aiInput" type="text" placeholder="Ask a question..." autocomplete="off" />
+      <button class="ai-send" type="submit">Ask</button>
+    </form>
+  </aside>
+
+  <!-- QR Modal -->
   <div class="modal-backdrop" id="toolsModal">
     <div class="modal">
       <div class="modal-title">Tools: QR Generator</div>
-      <input class="modal-input" id="qrInput" type="url" value="https://bingo-search-2.netlify.app" placeholder="Enter URL or text..." />
+      <input class="modal-input" id="qrInput" type="url" value="https://bingo-search-2.netlify.app" />
       <button class="modal-btn" id="genQrBtn">Generate QR</button>
       <div class="qr-box"><img id="qrImg" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://bingo-search-2.netlify.app" /></div>
       <button class="modal-close-btn" id="closeToolsBtn">Close</button>
     </div>
   </div>
 
-  <!-- 05. Settings Modal -->
+  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-title">Settings</div>
-      <div class="setting-row">
-        <span>Dark Mode</span>
-        <button class="setting-pill" id="themeToggleBtn">Toggle</button>
-      </div>
-      <div class="setting-row">
-        <span>PIN Lock</span>
-        <button class="setting-pill secondary" id="pinLockBtn">Set PIN</button>
-      </div>
-      <div class="setting-row">
-        <span>Data Saver</span>
-        <button class="setting-pill secondary" id="dataSaverBtn">Turn On</button>
-      </div>
-      <div class="setting-row">
-        <span>Clear History</span>
-        <button class="setting-pill secondary" id="clearHistoryBtn">Clear</button>
-      </div>
-      <div class="setting-row">
-        <span>Contact</span>
-        <span style="font-size:0.78rem;color:var(--muted);">bingo2support@gmail.com</span>
-      </div>
-      <div class="setting-row">
-        <span>About</span>
-        <span style="font-size:0.78rem;color:var(--muted);">Bingo 2 · v2.1</span>
-      </div>
+      <div class="setting-row"><span>Dark Mode</span><button class="setting-pill" id="themeToggleBtn">Toggle</button></div>
+      <div class="setting-row"><span>PIN Lock</span><button class="setting-pill secondary" id="pinLockBtn">Set PIN</button></div>
+      <div class="setting-row"><span>Data Saver</span><button class="setting-pill secondary" id="dataSaverBtn">Turn On</button></div>
+      <div class="setting-row"><span>Clear History</span><button class="setting-pill secondary" id="clearHistoryBtn">Clear</button></div>
+      <div class="setting-row"><span>Contact</span><span style="font-size:0.78rem;color:var(--muted);">bingo2support@gmail.com</span></div>
+      <div class="setting-row"><span>About</span><span style="font-size:0.78rem;color:var(--muted);">Bingo 2 · v2.2</span></div>
       <button class="modal-close-btn" id="closeSettingsBtn">Done</button>
     </div>
   </div>
 
   <script>
     const API = '/.netlify/functions/search';
-    const APP_VERSION = '2.1';
     let currentQuery = '';
     let currentTab = 'all';
     let currentCat = 'World';
     let deferredPrompt = null;
 
-    // ---- PWA Install Notification ----
+    // Install & Update banners
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (!localStorage.getItem('bingo_install_dismissed')) {
-        document.getElementById('installBanner').classList.add('show');
-      }
+      if (!localStorage.getItem('bingo_install_dismissed')) document.getElementById('installBanner').classList.add('show');
     });
-
     document.getElementById('installAppBtn').addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
       document.getElementById('installBanner').classList.remove('show');
     });
-
     document.getElementById('dismissInstallBtn').addEventListener('click', () => {
       localStorage.setItem('bingo_install_dismissed', '1');
       document.getElementById('installBanner').classList.remove('show');
     });
 
-    // ---- Auto Update Detection (Service Worker) ----
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').then((reg) => {
         reg.addEventListener('updatefound', () => {
-          const newWorker = reg.installing;
-          newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+          const nw = reg.installing;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
               document.getElementById('updateBanner').classList.add('show');
             }
           });
         });
       }).catch(() => {});
     }
+    document.getElementById('updateAppBtn').addEventListener('click', () => window.location.reload(true));
+    document.getElementById('dismissUpdateBtn').addEventListener('click', () => document.getElementById('updateBanner').classList.remove('show'));
 
-    document.getElementById('updateAppBtn').addEventListener('click', () => {
-      window.location.reload(true);
-    });
-    document.getElementById('dismissUpdateBtn').addEventListener('click', () => {
-      document.getElementById('updateBanner').classList.remove('show');
-    });
-
-    // ---- Helpers ----
     function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[m]));
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
-    function host(url) {
-      try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
-    }
+    function host(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } }
     function cleanText(raw, max = 200) {
       let t = String(raw || '')
         .replace(/!\[.*?\]\(.*?\)/g, ' ')
@@ -840,8 +661,11 @@
       const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : null;
     }
+    function extractItems(data) {
+      if (Array.isArray(data)) return data;
+      return data.results || data.items || data.data || (data.response && data.response.results) || [];
+    }
 
-    // ---- News Feed ----
     async function loadNews(cat = currentCat) {
       currentCat = cat;
       document.querySelectorAll('.cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
@@ -852,7 +676,7 @@
         const q = cat === 'Nigeria' ? 'Nigeria breaking news today' : `${cat} breaking news today`;
         const res = await fetch(`${API}?q=${encodeURIComponent(q)}&tab=news`);
         const data = await res.json();
-        const items = (data.results || data.items || []).slice(0, 6);
+        const items = extractItems(data).slice(0, 6);
         if (!items.length) throw new Error('No stories');
         newsList.innerHTML = items.map(it => `
           <a class="news-card" href="${esc(it.url)}" target="_blank" rel="noopener">
@@ -868,7 +692,6 @@
       }
     }
 
-    // ---- Search ----
     async function runSearch(q, tab = currentTab) {
       q = (q || '').trim();
       if (!q) { showHome(); return; }
@@ -887,15 +710,22 @@
       try {
         const res = await fetch(`${API}?q=${encodeURIComponent(q)}&tab=${encodeURIComponent(tab)}`);
         const data = await res.json();
-        const items = data.results || data.items || [];
+        const items = extractItems(data);
+
+        if (!res.ok) throw new Error(data.error || 'Search request failed');
         if (!items.length) {
           meta.textContent = `0 results for "${q}"`;
-          list.innerHTML = `<div class="status-box">No results found.</div>`;
+          list.innerHTML = `<div class="status-box">No results found. Check your search function response or try another query.</div>`;
           return;
         }
+
+        const answerBanner = data.answer
+          ? `<article class="result-card"><div class="result-url">AI SUMMARY</div><p class="result-snippet" style="-webkit-line-clamp:unset;">${esc(cleanText(data.answer, 450))}</p></article>`
+          : '';
+
         meta.textContent = `${items.length} results for "${q}" · ${tab}`;
         if (tab === 'videos' || tab === 'shorts') {
-          list.innerHTML = `<div class="video-grid ${tab === 'shorts' ? 'shorts' : ''}">` +
+          list.innerHTML = answerBanner + `<div class="video-grid ${tab === 'shorts' ? 'shorts' : ''}">` +
             items.map(it => {
               const id = ytId(it.url);
               const thumb = it.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
@@ -912,7 +742,7 @@
                 </a>`;
             }).join('') + `</div>`;
         } else {
-          list.innerHTML = items.map(it => `
+          list.innerHTML = answerBanner + items.map(it => `
             <article class="result-card">
               <div class="result-url">${esc(host(it.url))}</div>
               <a class="result-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
@@ -933,12 +763,40 @@
       document.getElementById('homeSections').classList.remove('hidden');
     }
 
-    // ---- Events ----
-    document.getElementById('brandBtn').addEventListener('click', showHome);
-    document.getElementById('searchForm').addEventListener('submit', e => {
+    // Floating AI Tutor logic
+    const aiDrawer = document.getElementById('aiDrawer');
+    const aiMessages = document.getElementById('aiMessages');
+    document.getElementById('aiFab').addEventListener('click', () => aiDrawer.classList.toggle('open'));
+    document.getElementById('closeAiDrawer').addEventListener('click', () => aiDrawer.classList.remove('open'));
+
+    document.getElementById('aiForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      runSearch(document.getElementById('searchInput').value, currentTab);
+      const input = document.getElementById('aiInput');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+      input.value = '';
+
+      aiMessages.innerHTML += `<div class="ai-msg user">${esc(prompt)}</div>`;
+      const pendingId = 'ai_' + Date.now();
+      aiMessages.innerHTML += `<div class="ai-msg bot" id="${pendingId}">Thinking…</div>`;
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+
+      try {
+        const res = await fetch(`${API}?q=${encodeURIComponent(prompt)}&tab=all`);
+        const data = await res.json();
+        const items = extractItems(data);
+        const summary = data.answer
+          ? cleanText(data.answer, 420)
+          : items.slice(0, 2).map(it => `• ${it.title}: ${cleanText(it.content || it.snippet, 140)}`).join('\n');
+        document.getElementById(pendingId).textContent = summary || 'No answer found—try rephrasing your question.';
+      } catch {
+        document.getElementById(pendingId).textContent = 'Could not reach the tutor endpoint right now.';
+      }
+      aiMessages.scrollTop = aiMessages.scrollHeight;
     });
+
+    document.getElementById('brandBtn').addEventListener('click', showHome);
+    document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); runSearch(document.getElementById('searchInput').value, currentTab); });
     document.getElementById('shopForm').addEventListener('submit', e => {
       e.preventDefault();
       const q = document.getElementById('shopInput').value.trim();
@@ -949,7 +807,6 @@
     document.querySelectorAll('.cat-pill').forEach(p => p.addEventListener('click', () => loadNews(p.dataset.cat)));
     document.getElementById('refreshNewsBtn').addEventListener('click', () => loadNews(currentCat));
 
-    // Tools Modal
     const toolsModal = document.getElementById('toolsModal');
     document.getElementById('openToolsBtn').addEventListener('click', () => toolsModal.classList.add('open'));
     document.getElementById('closeToolsBtn').addEventListener('click', () => toolsModal.classList.remove('open'));
@@ -958,7 +815,6 @@
       document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(val)}`;
     });
 
-    // Settings Modal
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
     document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
@@ -967,13 +823,11 @@
       localStorage.setItem('bingo_theme', document.body.classList.contains('light') ? 'light' : 'dark');
     });
     if (localStorage.getItem('bingo_theme') === 'light') document.body.classList.add('light');
-
     document.getElementById('clearHistoryBtn').addEventListener('click', () => {
       localStorage.removeItem('bingo_install_dismissed');
       alert('History cleared!');
     });
 
-    // Boot News & Auto-refresh every 5 minutes
     loadNews('World');
     setInterval(() => loadNews(currentCat), 5 * 60 * 1000);
   </script>
