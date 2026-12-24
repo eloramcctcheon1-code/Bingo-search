@@ -1,4 +1,4 @@
-const CACHE = 'bingo2-v2.6';
+const CACHE = 'bingo2-v2.7';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
