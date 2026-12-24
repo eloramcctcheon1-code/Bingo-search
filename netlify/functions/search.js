@@ -1,98 +1,83 @@
-exports.handler = async (event) => {
-  const headers = {
-    'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*'
-  };
-
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 204, headers, body: '' };
-  }
-
-  const apiKey = process.env.TAVILY_API_KEY;
-  if (!apiKey) {
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({ error: 'TAVILY_API_KEY is not set in Netlify.' })
-    };
-  }
-
+export async function handler(event) {
   const params = event.queryStringParameters || {};
-  const q = (params.q || '').trim();
+  const q = (params.q || params.query || '').trim();
   const tab = (params.tab || 'all').toLowerCase();
 
   if (!q) {
     return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({ organic: [], news: [], videos: [] })
+      statusCode: 400,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Missing query', organic: [], images: [], videos: [] }),
+    };
+  }
+
+  const apiKey = (process.env.TAVILY_API_KEY || '').trim();
+  if (!apiKey) {
+    return {
+      statusCode: 500,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'TAVILY_API_KEY missing', organic: [], images: [], videos: [] }),
     };
   }
 
   let query = q;
-  let topic = 'general';
-
-  if (tab === 'reviews') {
-    query = `${q} review OR reviews OR reddit OR youtube`;
-  } else if (tab === 'news') {
-    topic = 'news';
-  } else if (tab === 'videos') {
-    query = `${q} site:youtube.com/watch OR site:vimeo.com OR video`;
-  } else if (tab === 'shorts') {
-    query = `${q} site:youtube.com/shorts`;
-  }
+  if (tab === 'reviews') query = `${q} review pros cons`;
+  if (tab === 'images') query = `${q} photos pictures gallery`;
+  if (tab === 'videos') query = `${q} video watch clip vimeo dailymotion`;
+  if (tab === 'shorts') query = `${q} short video reels tiktok`;
 
   try {
-    const response = await fetch('https://api.tavily.com/search', {
+    const res = await fetch('https://api.tavily.com/search', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        api_key: apiKey,
         query,
-        topic,
+        topic: tab === 'news' ? 'news' : 'general',
         search_depth: 'basic',
-        max_results: 10
-      })
+        include_images: true,
+        include_answer: true,
+        max_results: 12,
+      }),
     });
 
-    if (!response.ok) {
-      const details = await response.text();
+    const data = await res.json();
+    if (!res.ok) {
       return {
-        statusCode: response.status,
-        headers,
-        body: JSON.stringify({ error: 'Tavily request failed', details })
+        statusCode: res.status,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error: data.detail || data.error || `Tavily HTTP ${res.status}`, organic: [], images: [], videos: [] }),
       };
     }
 
-    const data = await response.json();
-    const mapped = (data.results || []).map((item) => ({
-      title: item.title || '',
-      link: item.url || '',
-      snippet: item.content || '',
-      date: item.published_date || ''
+    const organic = (data.results || []).map((r) => ({
+      title: r.title || '',
+      link: r.url || '',
+      url: r.url || '',
+      snippet: r.content || '',
+      content: r.content || '',
+      thumbnail: r.image || '',
     }));
 
-    const payload = { organic: [], news: [], videos: [] };
-    if (tab === 'news') {
-      payload.news = mapped;
-    } else if (tab === 'videos' || tab === 'shorts') {
-      payload.videos = mapped;
-    } else {
-      payload.organic = mapped;
-    }
+    const images = (data.images || []).map((img, i) =>
+      typeof img === 'string'
+        ? { title: `${q} #${i + 1}`, url: img, thumbnail: img }
+        : { title: img.description || img.title || `${q} #${i + 1}`, url: img.url || img.src || '', thumbnail: img.url || img.src || '' }
+    );
+
+    const videoHosts = /(youtube\.com|youtu\.be|vimeo\.com|dailymotion\.com|tiktok\.com|instagram\.com|facebook\.com|twitch\.tv|rumble\.com)/i;
+    const videos = organic.filter((item) => tab === 'videos' || tab === 'shorts' || videoHosts.test(item.url));
 
     return {
       statusCode: 200,
-      headers,
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answer: data.answer || '', organic, images, videos }),
     };
-  } catch {
+  } catch (err) {
     return {
-      statusCode: 502,
-      headers,
-      body: JSON.stringify({ error: 'Unable to reach Tavily API' })
+      statusCode: 500,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: err.message || 'Fetch failed', organic: [], images: [], videos: [] }),
     };
   }
-};
+}
