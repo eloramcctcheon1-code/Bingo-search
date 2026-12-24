@@ -46,7 +46,12 @@ export async function handler(event) {
       return {
         statusCode: res.status,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ error: data.detail || data.error || `Tavily HTTP ${res.status}`, organic: [], images: [], videos: [] }),
+        body: JSON.stringify({
+          error: data.detail || data.error || `Tavily HTTP ${res.status}`,
+          organic: [],
+          images: [],
+          videos: [],
+        }),
       };
     }
 
@@ -62,7 +67,11 @@ export async function handler(event) {
     const images = (data.images || []).map((img, i) =>
       typeof img === 'string'
         ? { title: `${q} #${i + 1}`, url: img, thumbnail: img }
-        : { title: img.description || img.title || `${q} #${i + 1}`, url: img.url || img.src || '', thumbnail: img.url || img.src || '' }
+        : {
+            title: img.description || img.title || `${q} #${i + 1}`,
+            url: img.url || img.src || '',
+            thumbnail: img.url || img.src || '',
+          }
     );
 
     const videoHosts = /(youtube\.com|youtu\.be|vimeo\.com|dailymotion\.com|tiktok\.com|instagram\.com|facebook\.com|twitch\.tv|rumble\.com)/i;
