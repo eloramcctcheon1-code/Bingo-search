@@ -1,6 +1,7 @@
 {
   "name": "Bingo 2",
   "short_name": "Bingo 2",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
