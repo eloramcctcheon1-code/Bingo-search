@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0a0a0a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bingo 2" />
-  <title>Bingo 2 — Search. Ask. Discover.</title>
+  <title>Bingo 2</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
@@ -627,7 +628,7 @@
     </div>
   </div>
   <div class="top-banner" id="installBanner">
-    <span>📲 Install Bingo 2 on Android, iOS &amp; Desktop</span>
+    <span id="installBannerText">📲 Install Bingo 2 app (standalone)</span>
     <div class="banner-actions">
       <button class="banner-btn" id="installBannerBtn">Install</button>
       <button class="banner-close" id="dismissBannerBtn">×</button>
@@ -846,7 +847,7 @@
       <div class="setting-row"><span>Step Goal</span><button class="setting-pill secondary" id="stepGoalBtn">8,000</button></div>
       <div class="setting-row"><span>Clear History</span><button class="setting-pill secondary" id="clearHistoryBtn">Clear</button></div>
       <div class="setting-row"><span>Contact</span><span style="font-size:0.78rem;color:var(--muted);">bingo2support@gmail.com</span></div>
-      <div class="setting-row"><span>About</span><span style="font-size:0.78rem;color:var(--muted);">Bingo 2 · v2.6</span></div>
+      <div class="setting-row"><span>About</span><span style="font-size:0.78rem;color:var(--muted);">Bingo 2 · v2.7</span></div>
       <button class="modal-close-btn" id="closeSettingsBtn" type="button">Done</button>
     </div>
   </div>
@@ -921,7 +922,7 @@
     renderTiles('popularSitesGrid', POPULAR_SITES);
     renderTiles('shopSitesGrid', SHOP_SITES, 'Shop →');
 
-    // Cross-platform install
+    // Cross-platform standalone install
     function detectPlatform() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -933,41 +934,75 @@
       const { isIOS, isSafari } = detectPlatform();
       if (isIOS) {
         return isSafari
-          ? 'Tap Share (□↑) in Safari, scroll down, and tap "Add to Home Screen".'
+          ? 'Tap Share (□↑) in Safari, scroll down, and tap "Add to Home Screen" to install Bingo 2.'
           : 'Open bingo-search-2.netlify.app in Safari, tap Share (□↑), then tap "Add to Home Screen".';
       }
-      return 'In Chrome or Edge, click the Install icon in the address bar (or ⋮ menu → "Install Bingo 2"). On macOS Safari, use File → "Add to Dock".';
+      return 'Tap "Install App Now" to open the native installer (or in Chrome/Edge: ⋮ menu → "Install app"). If your device created a shortcut earlier, remove it and reinstall after confirming /icons/icon-192.png loads.';
     }
     const installModal = document.getElementById('installModal');
     const installBanner = document.getElementById('installBanner');
+
+    function syncInstallButtons() {
+      const { isStandalone } = detectPlatform();
+      const label = isStandalone ? 'Installed' : (deferredPrompt ? 'Install' : 'Install');
+      document.getElementById('installBannerBtn').textContent = label;
+      document.getElementById('modalInstallBtn').textContent = isStandalone ? 'Installed on Device' : 'Install App Now';
+      document.getElementById('settingsInstallBtn').textContent = label;
+      document.getElementById('installBannerText').textContent = isStandalone
+        ? '✅ Bingo 2 standalone app is installed'
+        : '📲 Install Bingo 2 app (standalone)';
+    }
+
     function showInstallPrompt() {
       document.getElementById('installGuideText').textContent = getInstallInstructions();
-      installBanner.classList.add('show');
-      if (!localStorage.getItem('bingo_install_modal_shown')) {
+      syncInstallButtons();
+      if (!detectPlatform().isStandalone) installBanner.classList.add('show');
+      if (!detectPlatform().isStandalone && !localStorage.getItem('bingo_install_modal_shown')) {
         setTimeout(() => installModal.classList.add('open'), 2200);
         localStorage.setItem('bingo_install_modal_shown', '1');
       }
     }
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; showInstallPrompt(); });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallPrompt();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      localStorage.setItem('bingo_installed', '1');
+      installModal.classList.remove('open');
+      installBanner.classList.remove('show');
+      syncInstallButtons();
+      enableDailyNotifications(true);
+    });
+
     if (!detectPlatform().isStandalone) showInstallPrompt();
+    syncInstallButtons();
 
     async function triggerInstall() {
-      if (detectPlatform().isStandalone) { alert('Bingo 2 is already installed.'); return; }
+      if (detectPlatform().isStandalone) {
+        alert('Bingo 2 is already installed as a standalone app.');
+        return;
+      }
       if (deferredPrompt) {
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         deferredPrompt = null;
         if (choice.outcome === 'accepted') {
           localStorage.setItem('bingo_installed', '1');
-          enableDailyNotifications(true);
           installModal.classList.remove('open');
           installBanner.classList.remove('show');
+          syncInstallButtons();
+          enableDailyNotifications(true);
           return;
         }
       }
       document.getElementById('installGuideText').textContent = getInstallInstructions();
       installModal.classList.add('open');
     }
+
     document.getElementById('installBannerBtn').addEventListener('click', triggerInstall);
     document.getElementById('modalInstallBtn').addEventListener('click', triggerInstall);
     document.getElementById('settingsInstallBtn').addEventListener('click', triggerInstall);
@@ -1073,7 +1108,7 @@
     const ytId = (url) => {
       const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : null;
-    }
+    };
     function extractItems(data, tab = 'all') {
       if (Array.isArray(data)) return data;
       if (tab === 'images') {
