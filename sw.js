@@ -1,11 +1,18 @@
-const CACHE = 'bingo2-v2.1';
-self.addEventListener('install', (e) => {
+const CACHE = 'bingo2-v2.6';
+
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
+    )
   );
   self.clients.claim();
 });
-self.addEventListener('fetch', () => {});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(fetch(event.request));
+});
