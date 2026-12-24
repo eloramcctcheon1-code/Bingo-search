@@ -50,8 +50,135 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
+    /* ---- Festive Background Doodles ---- */
+    .festive-doodles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.14;
+    }
+    body.light .festive-doodles { opacity: 0.16; }
+    .doodle {
+      position: absolute;
+      color: var(--fg);
+      user-select: none;
+    }
+    .doodle-sleigh {
+      top: 13%;
+      left: -18%;
+      width: 135px;
+      animation: sleighRide 26s linear infinite;
+    }
+    @keyframes sleighRide {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(65vw) translateY(-10px); }
+      100% { transform: translateX(130vw) translateY(4px); }
+    }
+
+    /* ---- Professional Opening Splash ---- */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 35%, #1c1917 0%, #0a0a0a 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #fff;
+      animation: splashPop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes splashPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .splash-sub {
+      font-size: 0.86rem;
+      color: #d6d3d1;
+      letter-spacing: 0.04em;
+    }
+    .splash-skip {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---- Boxed 2 with Christmas Cap ---- */
+    .badge-2-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .santa-cap {
+      position: absolute;
+      top: -15px;
+      right: -11px;
+      width: 30px;
+      height: 22px;
+      transform: rotate(16deg);
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+    }
+    .hero-brand .santa-cap {
+      top: -21px;
+      right: -15px;
+      width: 42px;
+      height: 30px;
+    }
+    .splash-logo .santa-cap {
+      top: -25px;
+      right: -18px;
+      width: 50px;
+      height: 36px;
+    }
+    .badge-2 {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-radius: 7px;
+      padding: 1px 8px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      border: 2px solid var(--accent);
+    }
+    .hero-brand .badge-2 {
+      font-size: 1.55rem;
+      padding: 2px 11px;
+      border-radius: 9px;
+    }
+    .splash-logo .badge-2 {
+      font-size: 2.15rem;
+      padding: 3px 14px;
+      border-radius: 12px;
+    }
+
     /* ---- Banners ---- */
     .top-banner {
+      position: relative;
+      z-index: 45;
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -79,7 +206,7 @@
       background: transparent;
       border: none;
       color: #9ca3af;
-      font-size: 1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       padding: 2px 4px;
     }
@@ -100,7 +227,8 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 7px;
+      flex-wrap: wrap;
     }
     .brand {
       display: inline-flex;
@@ -110,35 +238,47 @@
       font-size: 1.05rem;
       cursor: pointer;
       white-space: nowrap;
-    }
-    .badge-2 {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-radius: 6px;
-      padding: 1px 7px;
-      font-size: 0.9rem;
-      font-weight: 800;
+      margin-right: auto;
     }
     .nav-btn {
+      position: relative;
       background: var(--pill-bg);
       color: var(--fg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
+      padding: 5px 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+    }
+    .notif-dot {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
     }
 
     /* ---- Main Wrapper ---- */
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 96px;
+      padding: 22px 16px 104px;
     }
 
     /* ---- Hero ---- */
-    .hero { text-align: center; padding: 22px 0 18px; }
+    .hero { text-align: center; padding: 20px 0 14px; }
     .hero-brand {
       display: inline-flex;
       align-items: center;
@@ -146,10 +286,9 @@
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .hero-brand .badge-2 { font-size: 1.55rem; padding: 2px 10px; border-radius: 8px; }
-    .hero-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    .hero-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
 
     .search-form {
       display: flex;
@@ -201,6 +340,36 @@
       cursor: pointer;
     }
 
+    /* ---- Weather Strip ---- */
+    .weather-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .weather-main { display: flex; align-items: center; gap: 10px; }
+    .weather-temp { font-size: 1.35rem; font-weight: 800; }
+    .weather-city { font-size: 0.85rem; font-weight: 700; }
+    .weather-meta { font-size: 0.74rem; color: var(--muted); }
+    .weather-controls { display: flex; gap: 6px; align-items: center; }
+    .mini-input {
+      width: 115px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      outline: none;
+    }
+
     /* ---- Search Tabs ---- */
     .search-tabs {
       display: flex;
@@ -229,7 +398,7 @@
     }
 
     /* ---- Sections ---- */
-    .section { margin-top: 28px; }
+    .section { margin-top: 26px; }
     .section-head {
       display: flex;
       align-items: center;
@@ -304,10 +473,11 @@
       gap: 6px;
     }
     .tile-logo {
-      width: 34px; height: 34px; border-radius: 9px;
+      width: 38px; height: 38px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.95rem; color: #fff;
+      overflow: hidden;
     }
+    .tile-logo svg { width: 24px; height: 24px; display: block; }
     .tile-name { font-size: 0.9rem; font-weight: 700; }
     .tile-desc, .tile-cta { font-size: 0.74rem; color: var(--muted); }
 
@@ -324,37 +494,40 @@
     .video-title { font-size: 0.86rem; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .video-host { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 
-    /* ---- Floating Real AI Tutor ---- */
+    /* ---- Floating Gemini AI Tutor (Right Middle) ---- */
     .ai-fab {
       position: fixed;
-      right: 18px;
-      bottom: 20px;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
       z-index: 60;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--accent);
       color: var(--accent-fg);
       border: none;
       border-radius: 999px;
-      padding: 12px 16px;
-      font-size: 0.86rem;
+      padding: 10px 13px;
+      font-size: 0.82rem;
       font-weight: 800;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
+    .gemini-svg { width: 18px; height: 18px; flex-shrink: 0; }
     .ai-drawer {
       display: none;
       position: fixed;
-      right: 16px;
-      bottom: 78px;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
       z-index: 70;
-      width: min(360px, calc(100vw - 32px));
-      max-height: 70vh;
+      width: min(350px, calc(100vw - 24px));
+      max-height: 68vh;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       flex-direction: column;
       overflow: hidden;
     }
@@ -368,6 +541,7 @@
       font-size: 0.9rem;
       font-weight: 700;
     }
+    .ai-head-title { display: inline-flex; align-items: center; gap: 8px; }
     .ai-messages {
       flex: 1;
       overflow-y: auto;
@@ -415,7 +589,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.75);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -426,27 +600,76 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 400px;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .modal-title { font-size: 1rem; font-weight: 700; }
+    .modal-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .modal-tab {
+      background: var(--pill-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-tab.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
     .modal-input {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--fg);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
+      padding: 9px 12px;
+      font-size: 0.86rem;
       outline: none;
     }
     .modal-btn { width: 100%; background: var(--accent); color: var(--accent-fg); border: none; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
     .modal-close-btn { width: 100%; background: var(--pill-bg); color: var(--fg); border: 1px solid var(--border); border-radius: 10px; padding: 9px; font-weight: 600; cursor: pointer; }
     .qr-box { background: #fff; border-radius: 12px; padding: 14px; display: flex; justify-content: center; align-items: center; min-height: 190px; }
     .qr-box img { width: 180px; height: 180px; display: block; }
+
+    .progress-bar { width: 100%; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: #10b981; width: 0%; transition: width 0.25s; }
+    .exercise-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+    .health-stat, .notif-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+    }
+    .notif-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .notif-tag.news { background: #1d4ed8; color: #fff; }
+    .notif-tag.health { background: #059669; color: #fff; }
+    .notif-heading { font-weight: 700; font-size: 0.88rem; margin-bottom: 3px; }
+    .notif-body { color: var(--muted); font-size: 0.78rem; }
+
     .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
     .setting-row:last-of-type { border-bottom: none; }
     .setting-pill { background: var(--accent); color: var(--accent-fg); border: none; border-radius: 999px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
@@ -457,6 +680,71 @@
 </head>
 <body>
 
+  <!-- Shared SVG Definitions -->
+  <svg style="display:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4285F4" />
+        <stop offset="50%" stop-color="#9B72CB" />
+        <stop offset="100%" stop-color="#D96570" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Reusable Santa Cap Markup -->
+  <template id="santaCapTpl">
+    <svg class="santa-cap" viewBox="0 0 48 34" fill="none">
+      <path d="M8 25C10 11 21 5 34 9C39 10.5 42 14 43 18L10 26Z" fill="#dc2626"/>
+      <path d="M36 11C41 12 45 16 46 21" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="45.5" cy="21.5" r="4.2" fill="#ffffff"/>
+      <rect x="6" y="23" width="32" height="7.5" rx="3.75" fill="#ffffff"/>
+    </svg>
+  </template>
+
+  <!-- Festive Doodle Background -->
+  <div class="festive-doodles" aria-hidden="true">
+    <!-- Santa Flying Sleigh Ride -->
+    <svg class="doodle doodle-sleigh" viewBox="0 0 180 60" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 42h52c10 0 16-6 18-14M20 42v9M68 42v9M14 51h64" stroke-linecap="round"/>
+      <circle cx="38" cy="24" r="5"/><path d="M33 20l5-10 8 9H33z" fill="currentColor"/>
+      <path d="M104 34h26l8-6M134 28l6 6M116 34v10M128 34v10M136 28l6-7M140 26l5 3"/>
+      <circle cx="147" cy="26" r="2.2" fill="currentColor"/>
+    </svg>
+    <!-- Christmas Tree -->
+    <svg class="doodle" style="top:24%;left:5%;width:52px;" viewBox="0 0 48 60" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M24 6L10 24h9L8 40h32L29 24h9L24 6z"/><rect x="20" y="40" width="8" height="10"/>
+    </svg>
+    <!-- Candy Cane -->
+    <svg class="doodle" style="top:38%;right:6%;width:44px;transform:rotate(18deg);" viewBox="0 0 40 64" fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M28 54V20a10 10 0 0 0-20 0" stroke-linecap="round"/>
+      <path d="M10 14l6 5M20 8l6 6M8 31l10 5M8 43l10 5"/>
+    </svg>
+    <!-- Reindeer -->
+    <svg class="doodle" style="top:60%;left:4%;width:58px;" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2">
+      <ellipse cx="32" cy="36" rx="14" ry="8"/><path d="M44 33l8-8M48 25l-3-9M52 25l4-7M20 42v10M41 42v10"/>
+    </svg>
+    <!-- Gift Presents -->
+    <svg class="doodle" style="top:76%;right:7%;width:48px;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+      <rect x="8" y="18" width="32" height="24" rx="3"/><path d="M24 18v24M8 26h32M24 18c-4-7-12-7-12-2s8 4 12 2zm0 0c4-7 12-7 12-2s-8 4-12 2z"/>
+    </svg>
+    <!-- Stars & Snowflakes -->
+    <svg class="doodle" style="top:18%;right:14%;width:26px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.8L22 10l-5.5 4.5L18 22l-6-3.8L6 22l1.5-7.5L2 10l7.4-1.2z"/></svg>
+    <svg class="doodle" style="top:86%;left:14%;width:28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+  </div>
+
+  <!-- Professional Opening Splash -->
+  <div class="splash" id="splashScreen">
+    <div class="splash-logo">
+      <span>Bingo</span>
+      <span class="badge-2-wrap">
+        <span class="badge-2">2</span>
+      </span>
+    </div>
+    <div class="splash-sub">Festive Edition · Search. Ask. Discover.</div>
+    <button class="splash-skip" id="skipSplashBtn" type="button">Enter Bingo 2 →</button>
+  </div>
+
+  <!-- Update & Install Banners -->
   <div class="top-banner update" id="updateBanner">
     <span>🔄 A new version of Bingo 2 is available!</span>
     <div class="banner-actions">
@@ -466,16 +754,22 @@
   </div>
 
   <div class="top-banner" id="installBanner">
-    <span>📲 Install Bingo 2 app for faster access</span>
+    <span>📲 Install Bingo 2 app for daily news &amp; health alerts</span>
     <div class="banner-actions">
-      <button class="banner-btn" id="installAppBtn">Install</button>
-      <button class="banner-close" id="dismissInstallBtn">×</button>
+      <button class="banner-btn" id="installBannerBtn">Install</button>
+      <button class="banner-close" id="dismissBannerBtn">×</button>
     </div>
   </div>
 
+  <!-- Top Nav -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="brandBtn">Bingo <span class="badge-2">2</span></div>
+      <div class="brand" id="brandBtn">
+        <span>Bingo</span>
+        <span class="badge-2-wrap"><span class="badge-2">2</span></span>
+      </div>
+      <button class="nav-btn" id="openNotifBtn">Alerts <span class="notif-dot" id="notifBadge">8</span></button>
+      <button class="nav-btn" id="openStepsQuickBtn">Steps</button>
       <button class="nav-btn" id="openToolsBtn">Tools</button>
       <button class="nav-btn" id="openSettingsBtn">Settings</button>
     </div>
@@ -483,7 +777,10 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-brand">Bingo <span class="badge-2">2</span></div>
+      <div class="hero-brand">
+        <span>Bingo</span>
+        <span class="badge-2-wrap"><span class="badge-2">2</span></span>
+      </div>
       <p class="hero-sub">Search. Ask. Discover. Simple and private.</p>
       <form class="search-form" id="searchForm">
         <input class="search-input" id="searchInput" type="search" placeholder="Search anything or type a website..." autocomplete="off" />
@@ -494,6 +791,21 @@
         <button class="chip" data-q="Naira to dollar exchange rate today" data-tab="all">Naira to dollar</button>
         <button class="chip" data-q="Best phones under N150k in Nigeria" data-tab="reviews">Phones under N150k</button>
         <button class="chip" data-q="How to start a business in Nigeria" data-tab="all">Start a business</button>
+      </div>
+
+      <div class="weather-card" id="weatherCard">
+        <div class="weather-main">
+          <div class="weather-temp" id="weatherTemp">--°C</div>
+          <div>
+            <div class="weather-city" id="weatherCity">Uyo, NG</div>
+            <div class="weather-meta" id="weatherMeta">Loading live weather…</div>
+          </div>
+        </div>
+        <div class="weather-controls">
+          <input class="mini-input" id="weatherCityInput" type="text" placeholder="City (e.g. Lagos)" />
+          <button class="refresh-btn" id="weatherSearchBtn">Check</button>
+          <button class="refresh-btn" id="weatherGpsBtn" title="Use GPS">📍</button>
+        </div>
       </div>
     </section>
 
@@ -529,17 +841,8 @@
 
       <section class="section">
         <h2 class="section-title">Popular Sites</h2>
-        <p class="section-sub">Tap to open — quick access</p>
-        <div class="tile-grid">
-          <a class="tile-card" href="https://www.youtube.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#dc2626;">▶</div><div class="tile-name">YouTube</div><div class="tile-desc">Videos</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://www.instagram.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:linear-gradient(135deg,#ec4899,#f97316);">IG</div><div class="tile-name">Instagram</div><div class="tile-desc">Photos</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://www.facebook.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#2563eb;">f</div><div class="tile-name">Facebook</div><div class="tile-desc">Friends</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://x.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#000;border:1px solid #333;">𝕏</div><div class="tile-name">X</div><div class="tile-desc">Trending</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://www.tiktok.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#111;border:1px solid #333;">♪</div><div class="tile-name">TikTok</div><div class="tile-desc">Short videos</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://www.wikipedia.org" target="_blank" rel="noopener"><div class="tile-logo" style="background:#fff;color:#000;">W</div><div class="tile-name">Wikipedia</div><div class="tile-desc">Learn</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://www.whatsapp.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#16a34a;">W</div><div class="tile-name">WhatsApp</div><div class="tile-desc">Chat</div><div class="tile-cta">Open →</div></a>
-          <a class="tile-card" href="https://mail.google.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#ea4335;">G</div><div class="tile-name">Gmail</div><div class="tile-desc">Email</div><div class="tile-cta">Open →</div></a>
-        </div>
+        <p class="section-sub">Tap to open — official app shortcuts</p>
+        <div class="tile-grid" id="popularSitesGrid"></div>
       </section>
 
       <section class="section">
@@ -549,44 +852,108 @@
           <input class="search-input" id="shopInput" type="search" placeholder="Search for phones, shoes, clothes..." />
           <button class="search-btn" type="submit">Search</button>
         </form>
-        <div class="tile-grid">
-          <a class="tile-card" href="https://www.jumia.com.ng" target="_blank" rel="noopener"><div class="tile-logo" style="background:#f97316;">J</div><div class="tile-name">Jumia</div><div class="tile-desc">Nigeria · Phones, Fashion</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://www.temu.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#ea580c;">T</div><div class="tile-name">Temu</div><div class="tile-desc">Cheap · Free Shipping</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://www.aliexpress.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#ef4444;">A</div><div class="tile-name">AliExpress</div><div class="tile-desc">Direct from China</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://www.amazon.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#d97706;">a</div><div class="tile-name">Amazon</div><div class="tile-desc">USA / UK</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://www.konga.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#db2777;">K</div><div class="tile-name">Konga</div><div class="tile-desc">Nigeria · Pay on Delivery</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://www.shein.com" target="_blank" rel="noopener"><div class="tile-logo" style="background:#111;border:1px solid #333;">S</div><div class="tile-name">SHEIN</div><div class="tile-desc">Fashion</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://jiji.ng" target="_blank" rel="noopener"><div class="tile-logo" style="background:#16a34a;">Jiji</div><div class="tile-name">Jiji</div><div class="tile-desc">Buy &amp; Sell in Nigeria</div><div class="tile-cta">Shop →</div></a>
-          <a class="tile-card" href="https://slot.ng" target="_blank" rel="noopener"><div class="tile-logo" style="background:#dc2626;">S</div><div class="tile-name">Slot</div><div class="tile-desc">Phones in Nigeria</div><div class="tile-cta">Shop →</div></a>
-        </div>
+        <div class="tile-grid" id="shopSitesGrid"></div>
       </section>
     </div>
   </main>
 
-  <!-- Floating Real AI Tutor -->
-  <button class="ai-fab" id="aiFab" aria-label="Open AI Tutor">✨ AI Tutor</button>
+  <!-- Install App Pop-Up Modal -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal">
+      <div class="modal-title">📲 Install Bingo 2 App</div>
+      <p class="weather-meta" style="font-size:0.84rem;line-height:1.5;">
+        Add Bingo 2 to your home screen for faster search, offline launch, and <strong>6–10 daily News &amp; Health Education notifications</strong> with fresh headings every day.
+      </p>
+      <button class="modal-btn" id="modalInstallBtn" type="button">Install App Now</button>
+      <button class="modal-close-btn" id="modalEnableNotifBtn" type="button">Enable Daily News &amp; Health Alerts</button>
+      <button class="modal-close-btn" id="closeInstallModalBtn" type="button">Maybe Later</button>
+    </div>
+  </div>
+
+  <!-- Daily News & Health Notifications Inbox Modal -->
+  <div class="modal-backdrop" id="notifModal">
+    <div class="modal">
+      <div class="section-head" style="margin-bottom:0;">
+        <div class="modal-title">🔔 Today's Alerts (News &amp; Health)</div>
+        <button class="refresh-btn" id="sendTestNotifBtn" type="button">Push Now</button>
+      </div>
+      <p class="weather-meta" id="notifDateLabel">Fresh daily digest · 8 notifications</p>
+      <div id="notifList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <button class="modal-close-btn" id="closeNotifModalBtn" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- Floating Gemini AI Tutor (Right Middle) -->
+  <button class="ai-fab" id="aiFab" aria-label="Open Gemini AI Tutor">
+    <svg class="gemini-svg" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGrad)"/>
+    </svg>
+    <span>Gemini Tutor</span>
+  </button>
+
   <aside class="ai-drawer" id="aiDrawer">
     <div class="ai-head">
-      <span>✨ Real AI Tutor</span>
+      <span class="ai-head-title">
+        <svg class="gemini-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGrad)"/>
+        </svg>
+        Gemini AI Tutor
+      </span>
       <button class="banner-close" id="closeAiDrawer">×</button>
     </div>
     <div class="ai-messages" id="aiMessages">
       <div class="ai-msg bot">Ask me to explain any topic, summarize a search, or quiz you—I'll pull live answers from your search engine.</div>
     </div>
     <form class="ai-form" id="aiForm">
-      <input class="ai-input" id="aiInput" type="text" placeholder="Ask a question..." autocomplete="off" />
+      <input class="ai-input" id="aiInput" type="text" placeholder="Ask Gemini Tutor..." autocomplete="off" />
       <button class="ai-send" type="submit">Ask</button>
     </form>
   </aside>
 
-  <!-- QR Modal -->
+  <!-- Tools Modal -->
   <div class="modal-backdrop" id="toolsModal">
     <div class="modal">
-      <div class="modal-title">Tools: QR Generator</div>
-      <input class="modal-input" id="qrInput" type="url" value="https://bingo-search-2.netlify.app" />
-      <button class="modal-btn" id="genQrBtn">Generate QR</button>
-      <div class="qr-box"><img id="qrImg" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://bingo-search-2.netlify.app" /></div>
-      <button class="modal-close-btn" id="closeToolsBtn">Close</button>
+      <div class="modal-title">Bingo 2 Tools</div>
+      <div class="modal-tabs" id="toolsTabs">
+        <button class="modal-tab active" data-tool="fitness">Steps &amp; Exercise</button>
+        <button class="modal-tab" data-tool="health">Health Check</button>
+        <button class="modal-tab" data-tool="qr">QR Code</button>
+      </div>
+
+      <div id="toolFitness">
+        <div class="health-stat" style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;">
+            <span id="stepsCountLabel">0 steps</span>
+            <span id="stepsGoalLabel">Goal: 8,000</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="stepsBar"></div></div>
+          <div class="weather-meta" id="stepsCalories" style="margin-top:6px;">Est. burn: 0 kcal · 0.0 km</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input class="modal-input" id="addStepsInput" type="number" min="1" placeholder="Add steps (e.g. 1500)" />
+          <button class="search-btn" id="addStepsBtn" type="button">+ Add</button>
+        </div>
+        <div class="section-sub" style="margin-bottom:6px;">Daily Exercise Checklist</div>
+        <div id="exerciseList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <div id="toolHealth" class="hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <input class="modal-input" id="weightKg" type="number" placeholder="Weight (kg)" />
+          <input class="modal-input" id="heightCm" type="number" placeholder="Height (cm)" />
+        </div>
+        <button class="modal-btn" id="calcHealthBtn" type="button" style="margin-bottom:10px;">Calculate BMI &amp; Hydration</button>
+        <div class="health-stat" id="healthResult">Enter weight &amp; height to check BMI and daily water target.</div>
+        <div class="weather-meta" style="margin-top:8px;">General wellness check only—not medical advice.</div>
+      </div>
+
+      <div id="toolQr" class="hidden">
+        <input class="modal-input" id="qrInput" type="url" value="https://bingo-search-2.netlify.app" style="margin-bottom:8px;" />
+        <button class="modal-btn" id="genQrBtn" type="button" style="margin-bottom:10px;">Generate QR</button>
+        <div class="qr-box"><img id="qrImg" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://bingo-search-2.netlify.app" /></div>
+      </div>
+
+      <button class="modal-close-btn" id="closeToolsBtn" type="button">Close</button>
     </div>
   </div>
 
@@ -594,13 +961,14 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-title">Settings</div>
-      <div class="setting-row"><span>Dark Mode</span><button class="setting-pill" id="themeToggleBtn">Toggle</button></div>
-      <div class="setting-row"><span>PIN Lock</span><button class="setting-pill secondary" id="pinLockBtn">Set PIN</button></div>
-      <div class="setting-row"><span>Data Saver</span><button class="setting-pill secondary" id="dataSaverBtn">Turn On</button></div>
+      <div class="setting-row"><span>Install Bingo 2 App</span><button class="setting-pill" id="settingsInstallBtn">Install</button></div>
+      <div class="setting-row"><span>Daily Alerts (6–10/day)</span><button class="setting-pill secondary" id="settingsNotifBtn">Enable</button></div>
+      <div class="setting-row"><span>Dark Mode</span><button class="setting-pill secondary" id="themeToggleBtn">Toggle</button></div>
+      <div class="setting-row"><span>Step Goal</span><button class="setting-pill secondary" id="stepGoalBtn">8,000</button></div>
       <div class="setting-row"><span>Clear History</span><button class="setting-pill secondary" id="clearHistoryBtn">Clear</button></div>
       <div class="setting-row"><span>Contact</span><span style="font-size:0.78rem;color:var(--muted);">bingo2support@gmail.com</span></div>
-      <div class="setting-row"><span>About</span><span style="font-size:0.78rem;color:var(--muted);">Bingo 2 · v2.2</span></div>
-      <button class="modal-close-btn" id="closeSettingsBtn">Done</button>
+      <div class="setting-row"><span>About</span><span style="font-size:0.78rem;color:var(--muted);">Bingo 2 · v2.5 Festive</span></div>
+      <button class="modal-close-btn" id="closeSettingsBtn" type="button">Done</button>
     </div>
   </div>
 
@@ -610,22 +978,239 @@
     let currentTab = 'all';
     let currentCat = 'World';
     let deferredPrompt = null;
+    let dailyNotifications = [];
 
-    // Install & Update banners
+    // Attach Santa cap to every boxed [2]
+    const capTpl = document.getElementById('santaCapTpl');
+    document.querySelectorAll('.badge-2-wrap').forEach(wrap => {
+      wrap.appendChild(capTpl.content.cloneNode(true));
+    });
+
+    // Splash dismiss
+    const splash = document.getElementById('splashScreen');
+    function hideSplash() { splash.classList.add('hide'); }
+    document.getElementById('skipSplashBtn').addEventListener('click', hideSplash);
+    setTimeout(hideSplash, 1900);
+
+    // Brand-styled app & store logos
+    const LOGOS = {
+      youtube: `<div class="tile-logo" style="background:#FF0000;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></div>`,
+      instagram: `<div class="tile-logo" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></div>`,
+      facebook: `<div class="tile-logo" style="background:#1877F2;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M15 8h3V4h-3a4 4 0 0 0-4 4v3H8v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg></div>`,
+      x: `<div class="tile-logo" style="background:#000;border:1px solid #333;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2h3.3l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.2 2h6.8l4.7 6.2L18.2 2zm-1.2 18h1.8L7 3.9H5.1L17 20z"/></svg></div>`,
+      tiktok: `<div class="tile-logo" style="background:#010101;border:1px solid #333;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.6 6.4a4.8 4.8 0 0 1-3.8-4.7V1.5h-3.4v14.1a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.3 0-.7-.2-1-.5z"/></svg></div>`,
+      wikipedia: `<div class="tile-logo" style="background:#fff;color:#000;font-family:Georgia,serif;font-weight:800;font-size:1.25rem;">W</div>`,
+      whatsapp: `<div class="tile-logo" style="background:#25D366;"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.2-3.7-.9-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.3.4c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.8-.1 1.3z"/></svg></div>`,
+      gmail: `<div class="tile-logo" style="background:#fff;"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M2 6l10 7 10-7v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/><path fill="#4285F4" d="M2 6l3 2.1V19H4a2 2 0 0 1-2-2V6z"/><path fill="#34A853" d="M22 6l-3 2.1V19h1a2 2 0 0 0 2-2V6z"/><path fill="#FBBC05" d="M2 6l10 7 10-7-2-2-8 5.6L4 4 2 6z"/></svg></div>`,
+      jumia: `<div class="tile-logo" style="background:#F68B1E;color:#fff;font-weight:900;">J</div>`,
+      temu: `<div class="tile-logo" style="background:#FB7701;color:#fff;font-weight:900;font-size:0.75rem;">TEMU</div>`,
+      aliexpress: `<div class="tile-logo" style="background:#E62E04;color:#fff;font-weight:900;">AE</div>`,
+      amazon: `<div class="tile-logo" style="background:#232F3E;color:#FF9900;font-weight:900;font-size:1.2rem;">a</div>`,
+      konga: `<div class="tile-logo" style="background:#ED017F;color:#fff;font-weight:900;">K</div>`,
+      shein: `<div class="tile-logo" style="background:#111;border:1px solid #444;color:#fff;font-weight:900;font-size:0.72rem;">SHEIN</div>`,
+      jiji: `<div class="tile-logo" style="background:#3DB54A;color:#fff;font-weight:900;font-size:0.85rem;">Jiji</div>`,
+      slot: `<div class="tile-logo" style="background:#D9232E;color:#fff;font-weight:900;font-size:0.78rem;">SLOT</div>`
+    };
+
+    const POPULAR_SITES = [
+      { key: 'youtube', name: 'YouTube', desc: 'Videos', url: 'https://www.youtube.com', cta: 'Open →' },
+      { key: 'instagram', name: 'Instagram', desc: 'Photos', url: 'https://www.instagram.com', cta: 'Open →' },
+      { key: 'facebook', name: 'Facebook', desc: 'Friends', url: 'https://www.facebook.com', cta: 'Open →' },
+      { key: 'x', name: 'X', desc: 'Trending', url: 'https://x.com', cta: 'Open →' },
+      { key: 'tiktok', name: 'TikTok', desc: 'Short videos', url: 'https://www.tiktok.com', cta: 'Open →' },
+      { key: 'wikipedia', name: 'Wikipedia', desc: 'Learn', url: 'https://www.wikipedia.org', cta: 'Open →' },
+      { key: 'whatsapp', name: 'WhatsApp', desc: 'Chat', url: 'https://www.whatsapp.com', cta: 'Open →' },
+      { key: 'gmail', name: 'Gmail', desc: 'Email', url: 'https://mail.google.com', cta: 'Open →' }
+    ];
+
+    const SHOP_SITES = [
+      { key: 'jumia', name: 'Jumia', desc: 'Nigeria · Phones, Fashion', url: 'https://www.jumia.com.ng' },
+      { key: 'temu', name: 'Temu', desc: 'Cheap · Free Shipping', url: 'https://www.temu.com' },
+      { key: 'aliexpress', name: 'AliExpress', desc: 'Direct from China', url: 'https://www.aliexpress.com' },
+      { key: 'amazon', name: 'Amazon', desc: 'USA / UK', url: 'https://www.amazon.com' },
+      { key: 'konga', name: 'Konga', desc: 'Nigeria · Pay on Delivery', url: 'https://www.konga.com' },
+      { key: 'shein', name: 'SHEIN', desc: 'Fashion', url: 'https://www.shein.com' },
+      { key: 'jiji', name: 'Jiji', desc: 'Buy & Sell in Nigeria', url: 'https://jiji.ng' },
+      { key: 'slot', name: 'Slot', desc: 'Phones in Nigeria', url: 'https://slot.ng' }
+    ];
+
+    function renderTiles(containerId, list, ctaText) {
+      document.getElementById(containerId).innerHTML = list.map(s => `
+        <a class="tile-card" href="${s.url}" target="_blank" rel="noopener">
+          ${LOGOS[s.key] || ''}
+          <div class="tile-name">${s.name}</div>
+          <div class="tile-desc">${s.desc}</div>
+          <div class="tile-cta">${ctaText || s.cta || 'Shop →'}</div>
+        </a>
+      `).join('');
+    }
+    renderTiles('popularSitesGrid', POPULAR_SITES);
+    renderTiles('shopSitesGrid', SHOP_SITES, 'Shop →');
+
+    // Install App Pop-Up + Banner
+    const installModal = document.getElementById('installModal');
+    const installBanner = document.getElementById('installBanner');
+
+    function showInstallPrompt() {
+      installBanner.classList.add('show');
+      if (!localStorage.getItem('bingo_install_modal_shown')) {
+        setTimeout(() => installModal.classList.add('open'), 2200);
+        localStorage.setItem('bingo_install_modal_shown', '1');
+      }
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (!localStorage.getItem('bingo_install_dismissed')) document.getElementById('installBanner').classList.add('show');
+      showInstallPrompt();
     });
-    document.getElementById('installAppBtn').addEventListener('click', async () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-      document.getElementById('installBanner').classList.remove('show');
-    });
-    document.getElementById('dismissInstallBtn').addEventListener('click', () => {
-      localStorage.setItem('bingo_install_dismissed', '1');
-      document.getElementById('installBanner').classList.remove('show');
-    });
+    if (!window.matchMedia('(display-mode: standalone)').matches) showInstallPrompt();
 
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice.outcome === 'accepted') {
+          localStorage.setItem('bingo_installed', '1');
+          enableDailyNotifications(true);
+        }
+      } else {
+        alert('Tap your browser menu (⋮ or Share) and choose "Add to Home screen" / "Install app".');
+      }
+      installModal.classList.remove('open');
+      installBanner.classList.remove('show');
+    }
+
+    document.getElementById('installBannerBtn').addEventListener('click', triggerInstall);
+    document.getElementById('modalInstallBtn').addEventListener('click', triggerInstall);
+    document.getElementById('settingsInstallBtn').addEventListener('click', triggerInstall);
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => installBanner.classList.remove('show'));
+    document.getElementById('closeInstallModalBtn').addEventListener('click', () => installModal.classList.remove('open'));
+
+    // Daily News & Health Education Notifications (6-10/day, unique daily headings)
+    const HEALTH_TOPICS = [
+      { heading: 'Morning Hydration Check', body: 'Drink 1–2 glasses of water after waking up to support focus and circulation.' },
+      { heading: 'Posture & Screen Break', body: 'Look 20 feet away for 20 seconds every hour to reduce eye strain.' },
+      { heading: 'Heart-Smart Plate Tip', body: 'Pair lean protein with leafy greens or beans for steadier energy.' },
+      { heading: 'Walking After Meals', body: 'A 10-minute walk after lunch or dinner helps digestion and blood sugar.' },
+      { heading: 'Sleep Wind-Down Rule', body: 'Dim screens 30 minutes before bed so melatonin can rise naturally.' },
+      { heading: 'Blood Pressure Awareness', body: 'Watch hidden sodium in processed snacks and season with herbs or lemon.' },
+      { heading: 'Sunlight & Vitamin D', body: 'Brief morning daylight supports mood and circadian rhythm.' },
+      { heading: 'Hand Hygiene Reminder', body: 'Wash with soap and water for 20 seconds before meals and after transit.' },
+      { heading: 'Mobility Micro-Reset', body: 'Roll your shoulders and stretch your calves if you have been sitting.' },
+      { heading: 'Mindful Stress Breath', body: 'Try 4 seconds in, 4 seconds hold, 6 seconds out to calm your nervous system.' }
+    ];
+
+    function daySeed() {
+      const d = new Date().toISOString().slice(0, 10);
+      let h = 0;
+      for (let i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0;
+      return h;
+    }
+
+    function buildDailyNotifications(newsItems = []) {
+      const today = new Date().toISOString().slice(0, 10);
+      const cached = JSON.parse(localStorage.getItem('bingo_daily_notifs') || 'null');
+      if (cached && cached.date === today && cached.items.length >= 6) {
+        dailyNotifications = cached.items;
+        renderNotifications();
+        return;
+      }
+
+      const seed = daySeed();
+      const newsNotifs = newsItems.slice(0, 4).map((it, idx) => ({
+        id: `news_${today}_${idx}`,
+        type: 'news',
+        tag: `News #${idx + 1}`,
+        heading: it.title || `Daily Briefing ${idx + 1}`,
+        body: cleanText(it.snippet || it.content || 'Tap to read today’s top story.', 120),
+        url: it.link || it.url || '#'
+      }));
+
+      const fallbackNews = ['Global Markets Watch', 'Tech & AI Shift Today', 'Sports Scoreboard Briefing', 'Regional Update'];
+      for (let i = newsNotifs.length; i < 4; i++) {
+        const title = fallbackNews[(seed + i) % fallbackNews.length];
+        newsNotifs.push({
+          id: `news_fb_${today}_${i}`,
+          type: 'news',
+          tag: `News #${i + 1}`,
+          heading: `${title} (${today})`,
+          body: 'Open Bingo 2 Search to pull the latest live coverage.',
+          url: '#homeSections'
+        });
+      }
+
+      const healthNotifs = [];
+      for (let i = 0; i < 4; i++) {
+        const h = HEALTH_TOPICS[(seed + i * 3) % HEALTH_TOPICS.length];
+        healthNotifs.push({
+          id: `health_${today}_${i}`,
+          type: 'health',
+          tag: `Health Ed #${i + 1}`,
+          heading: `${h.heading} — ${today}`,
+          body: h.body,
+          url: '#toolsModal'
+        });
+      }
+
+      const combined = [];
+      for (let i = 0; i < 4; i++) {
+        combined.push(newsNotifs[i], healthNotifs[i]);
+      }
+
+      dailyNotifications = combined;
+      localStorage.setItem('bingo_daily_notifs', JSON.stringify({ date: today, items: combined }));
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('notifDateLabel').textContent = `Fresh daily digest · ${today} · ${dailyNotifications.length} notifications`;
+      document.getElementById('notifBadge').textContent = String(dailyNotifications.length);
+      document.getElementById('notifList').innerHTML = dailyNotifications.map(n => `
+        <div class="notif-card">
+          <span class="notif-tag ${n.type}">${esc(n.tag)}</span>
+          <div class="notif-heading">${esc(n.heading)}</div>
+          <div class="notif-body">${esc(n.body)}</div>
+        </div>
+      `).join('');
+    }
+
+    async function enableDailyNotifications(silent = false) {
+      if (!('Notification' in window)) {
+        if (!silent) alert('Notifications are saved in your Bingo 2 Alerts inbox on this device.');
+        return;
+      }
+      let perm = Notification.permission;
+      if (perm === 'default') perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        localStorage.setItem('bingo_alerts_enabled', '1');
+        pushNextNotification();
+        if (!silent) alert('Daily News & Health Education alerts enabled!');
+      } else if (!silent) {
+        alert('Permission denied—you can still view all 8 daily alerts in the Alerts button.');
+      }
+    }
+
+    function pushNextNotification() {
+      if (!dailyNotifications.length) return;
+      const sentIds = JSON.parse(localStorage.getItem('bingo_sent_notifs') || '[]');
+      const next = dailyNotifications.find(n => !sentIds.includes(n.id)) || dailyNotifications[0];
+      sentIds.push(next.id);
+      localStorage.setItem('bingo_sent_notifs', JSON.stringify(sentIds));
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(`${next.tag}: ${next.heading}`, { body: next.body, tag: next.id });
+      }
+    }
+
+    document.getElementById('openNotifBtn').addEventListener('click', () => { renderNotifications(); document.getElementById('notifModal').classList.add('open'); });
+    document.getElementById('closeNotifModalBtn').addEventListener('click', () => document.getElementById('notifModal').classList.remove('open'));
+    document.getElementById('modalEnableNotifBtn').addEventListener('click', () => enableDailyNotifications(false));
+    document.getElementById('settingsNotifBtn').addEventListener('click', () => enableDailyNotifications(false));
+    document.getElementById('sendTestNotifBtn').addEventListener('click', () => enableDailyNotifications(false));
+
+    // Service Worker Update
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').then((reg) => {
         reg.addEventListener('updatefound', () => {
@@ -641,6 +1226,7 @@
     document.getElementById('updateAppBtn').addEventListener('click', () => window.location.reload(true));
     document.getElementById('dismissUpdateBtn').addEventListener('click', () => document.getElementById('updateBanner').classList.remove('show'));
 
+    // Helpers
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
@@ -661,11 +1247,53 @@
       const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : null;
     }
-    function extractItems(data) {
+    function extractItems(data, tab = 'all') {
       if (Array.isArray(data)) return data;
-      return data.results || data.items || data.data || (data.response && data.response.results) || [];
+      if (tab === 'news' && Array.isArray(data.news) && data.news.length) return data.news;
+      if ((tab === 'videos' || tab === 'shorts') && Array.isArray(data.videos) && data.videos.length) return data.videos;
+      return data.organic || data.results || data.items || data.data || (data.response && (data.response.organic || data.response.results)) || [];
     }
 
+    // Weather
+    const WEATHER_LABELS = {
+      0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+      45: 'Foggy', 51: 'Light drizzle', 61: 'Rain', 80: 'Rain showers', 95: 'Thunderstorm'
+    };
+    async function loadWeatherByCoords(lat, lon, label) {
+      const meta = document.getElementById('weatherMeta');
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`);
+        const d = await res.json();
+        const cur = d.current || {};
+        document.getElementById('weatherTemp').textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById('weatherCity').textContent = label;
+        const cond = WEATHER_LABELS[cur.weather_code] || 'Live forecast';
+        meta.textContent = `${cond} · Humidity ${cur.relative_humidity_2m}% · Wind ${Math.round(cur.wind_speed_10m)} km/h`;
+      } catch {
+        meta.textContent = 'Weather unavailable right now';
+      }
+    }
+    async function loadWeatherByCity(city) {
+      const q = (city || 'Uyo').trim();
+      try {
+        const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1`);
+        const g = await geo.json();
+        const place = g.results && g.results[0];
+        if (!place) throw new Error('City not found');
+        const label = `${place.name}${place.country_code ? ', ' + place.country_code : ''}`;
+        localStorage.setItem('bingo_weather_city', label);
+        loadWeatherByCoords(place.latitude, place.longitude, label);
+      } catch {
+        document.getElementById('weatherMeta').textContent = `Could not find "${q}"`;
+      }
+    }
+    document.getElementById('weatherSearchBtn').addEventListener('click', () => loadWeatherByCity(document.getElementById('weatherCityInput').value || 'Uyo'));
+    document.getElementById('weatherGpsBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(pos => loadWeatherByCoords(pos.coords.latitude, pos.coords.longitude, 'Near You'));
+    });
+
+    // News
     async function loadNews(cat = currentCat) {
       currentCat = cat;
       document.querySelectorAll('.cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
@@ -676,22 +1304,27 @@
         const q = cat === 'Nigeria' ? 'Nigeria breaking news today' : `${cat} breaking news today`;
         const res = await fetch(`${API}?q=${encodeURIComponent(q)}&tab=news`);
         const data = await res.json();
-        const items = extractItems(data).slice(0, 6);
+        const items = extractItems(data, 'news').slice(0, 6);
         if (!items.length) throw new Error('No stories');
-        newsList.innerHTML = items.map(it => `
-          <a class="news-card" href="${esc(it.url)}" target="_blank" rel="noopener">
-            <div class="news-source">${esc(host(it.url))}</div>
-            <div class="news-title">${esc(it.title)}</div>
-            <div class="news-more">Read full story →</div>
-          </a>
-        `).join('');
+        newsList.innerHTML = items.map(it => {
+          const url = it.link || it.url || '#';
+          return `
+            <a class="news-card" href="${esc(url)}" target="_blank" rel="noopener">
+              <div class="news-source">${esc(host(url))}</div>
+              <div class="news-title">${esc(it.title)}</div>
+              <div class="news-more">Read full story →</div>
+            </a>`;
+        }).join('');
         const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         newsStatus.textContent = `Updates automatically · ${cat} · Updated ${now}`;
+        if (cat === 'World') buildDailyNotifications(items);
       } catch {
         newsList.innerHTML = `<div class="status-box">Could not load news right now. Tap Refresh.</div>`;
+        if (cat === 'World') buildDailyNotifications([]);
       }
     }
 
+    // Search
     async function runSearch(q, tab = currentTab) {
       q = (q || '').trim();
       if (!q) { showHome(); return; }
@@ -710,45 +1343,42 @@
       try {
         const res = await fetch(`${API}?q=${encodeURIComponent(q)}&tab=${encodeURIComponent(tab)}`);
         const data = await res.json();
-        const items = extractItems(data);
-
+        const items = extractItems(data, tab);
         if (!res.ok) throw new Error(data.error || 'Search request failed');
         if (!items.length) {
           meta.textContent = `0 results for "${q}"`;
-          list.innerHTML = `<div class="status-box">No results found. Check your search function response or try another query.</div>`;
+          list.innerHTML = `<div class="status-box">No results found. Try another query.</div>`;
           return;
         }
-
-        const answerBanner = data.answer
-          ? `<article class="result-card"><div class="result-url">AI SUMMARY</div><p class="result-snippet" style="-webkit-line-clamp:unset;">${esc(cleanText(data.answer, 450))}</p></article>`
-          : '';
-
         meta.textContent = `${items.length} results for "${q}" · ${tab}`;
         if (tab === 'videos' || tab === 'shorts') {
-          list.innerHTML = answerBanner + `<div class="video-grid ${tab === 'shorts' ? 'shorts' : ''}">` +
+          list.innerHTML = `<div class="video-grid ${tab === 'shorts' ? 'shorts' : ''}">` +
             items.map(it => {
-              const id = ytId(it.url);
+              const url = it.link || it.url || '#';
+              const id = ytId(url);
               const thumb = it.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '');
               return `
-                <a class="video-card" href="${esc(it.url)}" target="_blank" rel="noopener">
+                <a class="video-card" href="${esc(url)}" target="_blank" rel="noopener">
                   <div class="thumb-wrap">
                     ${thumb ? `<img src="${esc(thumb)}" alt="${esc(it.title)}" loading="lazy" />` : ''}
                     <div class="play-overlay"><div class="play-btn">▶</div></div>
                   </div>
                   <div class="video-info">
                     <div class="video-title">${esc(it.title)}</div>
-                    <div class="video-host">${esc(host(it.url))}</div>
+                    <div class="video-host">${esc(host(url))}</div>
                   </div>
                 </a>`;
             }).join('') + `</div>`;
         } else {
-          list.innerHTML = answerBanner + items.map(it => `
-            <article class="result-card">
-              <div class="result-url">${esc(host(it.url))}</div>
-              <a class="result-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-              <p class="result-snippet">${esc(cleanText(it.content || it.snippet))}</p>
-            </article>
-          `).join('');
+          list.innerHTML = items.map(it => {
+            const url = it.link || it.url || '#';
+            return `
+              <article class="result-card">
+                <div class="result-url">${esc(host(url))}</div>
+                <a class="result-title" href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+                <p class="result-snippet">${esc(cleanText(it.snippet || it.content))}</p>
+              </article>`;
+          }).join('');
         }
       } catch (e) {
         meta.textContent = 'Search error';
@@ -763,38 +1393,134 @@
       document.getElementById('homeSections').classList.remove('hidden');
     }
 
-    // Floating AI Tutor logic
+    // Floating Gemini Tutor
     const aiDrawer = document.getElementById('aiDrawer');
     const aiMessages = document.getElementById('aiMessages');
     document.getElementById('aiFab').addEventListener('click', () => aiDrawer.classList.toggle('open'));
     document.getElementById('closeAiDrawer').addEventListener('click', () => aiDrawer.classList.remove('open'));
-
     document.getElementById('aiForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = document.getElementById('aiInput');
       const prompt = input.value.trim();
       if (!prompt) return;
       input.value = '';
-
       aiMessages.innerHTML += `<div class="ai-msg user">${esc(prompt)}</div>`;
-      const pendingId = 'ai_' + Date.now();
-      aiMessages.innerHTML += `<div class="ai-msg bot" id="${pendingId}">Thinking…</div>`;
+      const id = 'ai_' + Date.now();
+      aiMessages.innerHTML += `<div class="ai-msg bot" id="${id}">Thinking…</div>`;
       aiMessages.scrollTop = aiMessages.scrollHeight;
-
       try {
         const res = await fetch(`${API}?q=${encodeURIComponent(prompt)}&tab=all`);
         const data = await res.json();
-        const items = extractItems(data);
+        const items = extractItems(data, 'all');
         const summary = data.answer
           ? cleanText(data.answer, 420)
-          : items.slice(0, 2).map(it => `• ${it.title}: ${cleanText(it.content || it.snippet, 140)}`).join('\n');
-        document.getElementById(pendingId).textContent = summary || 'No answer found—try rephrasing your question.';
+          : items.slice(0, 3).map(it => `• ${it.title}: ${cleanText(it.snippet || it.content, 130)}`).join('\n');
+        document.getElementById(id).textContent = summary || 'No answer found—try rephrasing.';
       } catch {
-        document.getElementById(pendingId).textContent = 'Could not reach the tutor endpoint right now.';
+        document.getElementById(id).textContent = 'Could not reach the tutor endpoint.';
       }
       aiMessages.scrollTop = aiMessages.scrollHeight;
     });
 
+    // Tools Modal
+    const toolsModal = document.getElementById('toolsModal');
+    function openToolTab(name) {
+      toolsModal.classList.add('open');
+      document.querySelectorAll('.modal-tab').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
+      document.getElementById('toolFitness').classList.toggle('hidden', name !== 'fitness');
+      document.getElementById('toolHealth').classList.toggle('hidden', name !== 'health');
+      document.getElementById('toolQr').classList.toggle('hidden', name !== 'qr');
+    }
+    document.getElementById('openToolsBtn').addEventListener('click', () => openToolTab('fitness'));
+    document.getElementById('openStepsQuickBtn').addEventListener('click', () => openToolTab('fitness'));
+    document.getElementById('closeToolsBtn').addEventListener('click', () => toolsModal.classList.remove('open'));
+    document.querySelectorAll('.modal-tab').forEach(b => b.addEventListener('click', () => openToolTab(b.dataset.tool)));
+
+    const EXERCISES = [
+      { id: 'walk', label: '15-min brisk walk' },
+      { id: 'squats', label: '20 bodyweight squats' },
+      { id: 'pushups', label: '10–15 push-ups' },
+      { id: 'stretch', label: '5-min full-body stretch' }
+    ];
+
+    function renderFitness() {
+      const today = new Date().toISOString().slice(0, 10);
+      const savedDay = localStorage.getItem('bingo_steps_day');
+      const steps = savedDay === today ? Number(localStorage.getItem('bingo_steps') || 0) : 0;
+      const goal = Number(localStorage.getItem('bingo_step_goal') || 8000);
+      const pct = Math.min(100, Math.round((steps / goal) * 100));
+      const kcal = Math.round(steps * 0.04);
+      const km = (steps * 0.00075).toFixed(1);
+
+      document.getElementById('stepsCountLabel').textContent = `${steps.toLocaleString()} steps`;
+      document.getElementById('stepsGoalLabel').textContent = `Goal: ${goal.toLocaleString()}`;
+      document.getElementById('stepsBar').style.width = `${pct}%`;
+      document.getElementById('stepsCalories').textContent = `Est. burn: ${kcal} kcal · ${km} km · ${pct}%`;
+      document.getElementById('stepGoalBtn').textContent = goal.toLocaleString();
+
+      const done = JSON.parse(localStorage.getItem('bingo_ex_' + today) || '{}');
+      document.getElementById('exerciseList').innerHTML = EXERCISES.map(ex => `
+        <label class="exercise-item">
+          <span>${ex.label}</span>
+          <input type="checkbox" data-ex="${ex.id}" ${done[ex.id] ? 'checked' : ''} />
+        </label>
+      `).join('');
+
+      document.querySelectorAll('#exerciseList input').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const cur = JSON.parse(localStorage.getItem('bingo_ex_' + today) || '{}');
+          cur[cb.dataset.ex] = cb.checked;
+          localStorage.setItem('bingo_ex_' + today, JSON.stringify(cur));
+        });
+      });
+    }
+
+    document.getElementById('addStepsBtn').addEventListener('click', () => {
+      const val = Number(document.getElementById('addStepsInput').value || 0);
+      if (val <= 0) return;
+      const today = new Date().toISOString().slice(0, 10);
+      const cur = localStorage.getItem('bingo_steps_day') === today ? Number(localStorage.getItem('bingo_steps') || 0) : 0;
+      localStorage.setItem('bingo_steps_day', today);
+      localStorage.setItem('bingo_steps', String(cur + val));
+      document.getElementById('addStepsInput').value = '';
+      renderFitness();
+    });
+
+    document.getElementById('calcHealthBtn').addEventListener('click', () => {
+      const kg = Number(document.getElementById('weightKg').value);
+      const cm = Number(document.getElementById('heightCm').value);
+      if (!kg || !cm) return;
+      const bmi = (kg / ((cm / 100) ** 2)).toFixed(1);
+      const status = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy range' : bmi < 30 ? 'Overweight' : 'Obese range';
+      const waterL = (kg * 0.033).toFixed(1);
+      document.getElementById('healthResult').innerHTML = `<strong>BMI: ${bmi}</strong> (${status})<br/>Estimated daily water intake: <strong>${waterL} L</strong>`;
+    });
+
+    document.getElementById('genQrBtn').addEventListener('click', () => {
+      const val = document.getElementById('qrInput').value.trim() || 'https://bingo-search-2.netlify.app';
+      document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(val)}`;
+    });
+
+    // Settings
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      localStorage.setItem('bingo_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+    if (localStorage.getItem('bingo_theme') === 'light') document.body.classList.add('light');
+    document.getElementById('stepGoalBtn').addEventListener('click', () => {
+      const next = prompt('Set daily step goal:', localStorage.getItem('bingo_step_goal') || '8000');
+      if (next && Number(next) > 0) { localStorage.setItem('bingo_step_goal', String(Number(next))); renderFitness(); }
+    });
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      localStorage.removeItem('bingo_install_dismissed');
+      localStorage.removeItem('bingo_install_modal_shown');
+      alert('History cleared!');
+    });
+
+    // Search & News Listeners
     document.getElementById('brandBtn').addEventListener('click', showHome);
     document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); runSearch(document.getElementById('searchInput').value, currentTab); });
     document.getElementById('shopForm').addEventListener('submit', e => {
@@ -807,27 +1533,12 @@
     document.querySelectorAll('.cat-pill').forEach(p => p.addEventListener('click', () => loadNews(p.dataset.cat)));
     document.getElementById('refreshNewsBtn').addEventListener('click', () => loadNews(currentCat));
 
-    const toolsModal = document.getElementById('toolsModal');
-    document.getElementById('openToolsBtn').addEventListener('click', () => toolsModal.classList.add('open'));
-    document.getElementById('closeToolsBtn').addEventListener('click', () => toolsModal.classList.remove('open'));
-    document.getElementById('genQrBtn').addEventListener('click', () => {
-      const val = document.getElementById('qrInput').value.trim() || 'https://bingo-search-2.netlify.app';
-      document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(val)}`;
-    });
-
-    const settingsModal = document.getElementById('settingsModal');
-    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      document.body.classList.toggle('light');
-      localStorage.setItem('bingo_theme', document.body.classList.contains('light') ? 'light' : 'dark');
-    });
-    if (localStorage.getItem('bingo_theme') === 'light') document.body.classList.add('light');
-    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
-      localStorage.removeItem('bingo_install_dismissed');
-      alert('History cleared!');
-    });
-
+    // Boot
+    renderFitness();
+    buildDailyNotifications([]);
+    const savedCity = localStorage.getItem('bingo_weather_city');
+    if (savedCity) loadWeatherByCity(savedCity);
+    else loadWeatherByCoords(5.0377, 7.9128, 'Uyo, NG');
     loadNews('World');
     setInterval(() => loadNews(currentCat), 5 * 60 * 1000);
   </script>
